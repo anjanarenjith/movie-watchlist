@@ -1,0 +1,251 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10111f;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Navigation bar */
+
+.navbar {
+    background: #191a2e;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303149;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Main container */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a5a6bd;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #8b5cf6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #7c3aed;
+}
+
+.btn-edit {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+/* Movie table */
+
+.table-box {
+    background: #191a2e;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid #303149;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #a78bfa;
+    text-align: left;
+    padding: 16px;
+    border-bottom: 1px solid #36374e;
+}
+
+td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #303149;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #22233b;
+}
+
+/* Watched status */
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.watched {
+    background: #14532d;
+    color: #86efac;
+}
+
+.not-watched {
+    background: #78350f;
+    color: #fcd34d;
+}
+
+/* Form styling */
+
+.form-card {
+    background: #191a2e;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #303149;
+}
+
+.form-card p {
+    margin-bottom: 20px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 9px;
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #44445f;
+    border-radius: 8px;
+    background: #10111f;
+    color: white;
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: #8b5cf6;
+}
+
+.form-card input[type="checkbox"] {
+    width: auto;
+}
+
+/* Error messages */
+
+.errorlist {
+    color: #f87171;
+    margin: 8px 0;
+    list-style: none;
+}
+
+/* Delete confirmation */
+
+.confirm-card {
+    background: #191a2e;
+    max-width: 550px;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #303149;
+}
+
+.confirm-card p {
+    color: #b8b8cc;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.btn-secondary {
+    background: #393a52;
+    color: white;
+    margin-left: 10px;
+}
+
+/* Responsive design */
+
+@media (max-width: 700px) {
+    .container {
+        width: 94%;
+    }
+
+    .heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    td, th {
+        padding: 12px 9px;
+    }
+}

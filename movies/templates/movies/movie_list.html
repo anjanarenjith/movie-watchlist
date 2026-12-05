@@ -1,0 +1,87 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎬 MovieWatch</div>
+
+        <div>
+            <a href="{% url 'movie_list' %}">Home</a>
+            <a href="{% url 'movie_add' %}">Add Movie</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <div>
+                <h1>My Movie Collection</h1>
+                <p class="subtitle">Keep track of the movies you love.</p>
+            </div>
+
+            <a href="{% url 'movie_add' %}" class="btn btn-primary">
+                + Add Movie
+            </a>
+        </div>
+
+        <div class="table-box">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Movie Title</th>
+                        <th>Genre</th>
+                        <th>Release Year</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for movie in movies %}
+                    <tr>
+                        <td><strong>{{ movie.title }}</strong></td>
+
+                        <td>{{ movie.genre }}</td>
+
+                        <td>{{ movie.release_year }}</td>
+
+                        <td>
+                            {% if movie.is_watched %}
+                                <span class="status watched">Watched</span>
+                            {% else %}
+                                <span class="status not-watched">Not Watched</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'movie_edit' movie.pk %}"
+                               class="btn btn-edit">Edit</a>
+
+                            <a href="{% url 'movie_delete' movie.pk %}"
+                               class="btn btn-delete">Delete</a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No movies available. Add your first movie!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
